@@ -1,0 +1,25 @@
+
+# Vivado cache
+.Xil/
+*.cache/
+
+# Generated implementation and simulation runs
+*.runs/
+*.sim/
+*.hw/
+
+# Generated IP files
+*.ip_user_files/
+
+# Temporary files
+*.jou
+*.log
+*.str
+*.wdb
+*.wcfg
+
+# Generated hardware files
+*.bit
+*.bin
+*.mcs
+*.ltx
