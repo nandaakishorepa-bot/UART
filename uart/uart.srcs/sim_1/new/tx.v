@@ -59,7 +59,7 @@ always @(posedge clk) begin
                 if(tick)begin 
                   shift_reg <= shift_reg >> 1;
                   if(count == 7)begin
-                    tx <= parity[0];
+                    tx <= parity;
                     state <= STOP;
                     count <= 0;
                   end

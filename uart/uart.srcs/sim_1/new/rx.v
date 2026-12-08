@@ -2,11 +2,12 @@
 
 module rx(
     input rx,clk,rst,
-    output reg [7:0]data_in,rx_valid
+    output reg [7:0]data_in,
+    output reg rx_valid
 
     );
 reg parity;    
-reg [1:0]state; 
+reg [2:0]state; 
 reg [3:0]count;
 wire tick;
 wire half_tick;
@@ -28,7 +29,7 @@ always @(posedge clk )begin
     else begin  
       case(state) 
         IDLE: begin 
-              if(half_tick&!rx)begin
+              if(half_tick && !rx)begin
                state <= START; 
                rx_valid <= 1'b0;
                parity <= 0;
@@ -67,7 +68,7 @@ always @(posedge clk )begin
             end    
         end           
         STOP: if(tick) state <= IDLE;
-            
+        default:state <= IDLE;      
       endcase
     end 
      
