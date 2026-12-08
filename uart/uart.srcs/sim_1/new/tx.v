@@ -13,7 +13,7 @@ reg [1:0]state;
 reg [3:0]count;
 reg [7:0]shift_reg;
 wire tick;
-reg [3:0]parity;
+reg parity;
 
  localparam IDLE  = 2'b00;
  localparam START = 2'b01;
@@ -53,7 +53,7 @@ always @(posedge clk) begin
              end
              DATA: begin
                 tx <= shift_reg[0];
-                if(tx)  parity = parity + 1;
+                if(tx)  parity = ~parity;
                  
                 
                 if(tick)begin 
