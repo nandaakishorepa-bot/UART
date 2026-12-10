@@ -1,7 +1,7 @@
 
 
 module rx(
-    input rx,clk,rst,
+    input rx,clk,rst,tick,half_tick,
     output reg [7:0]data_in,
     output reg rx_valid
 
@@ -9,8 +9,7 @@ module rx(
 reg parity;    
 reg [2:0]state; 
 reg [3:0]count;
-wire tick;
-wire half_tick;
+
  localparam IDLE  = 3'b000;
  localparam START = 3'b001;
  localparam DATA  = 3'b010;
@@ -36,7 +35,7 @@ always @(posedge clk )begin
               end                 
         end
         START: begin
-               if(!rx)begin
+               if(!rx && half_tick)begin
                  state <= DATA;
                  count <= 0;
                end
