@@ -4,7 +4,7 @@
 
 module tx(
     input [7:0] data_in,
-    input rst,clk,start,
+    input rst,clk,start,tick,
     output reg tx_busy,tx,tx_done
    
     );
@@ -12,7 +12,7 @@ module tx(
 reg [1:0]state; 
 reg [3:0]count;
 reg [7:0]shift_reg;
-wire tick;
+
 reg parity;
 
  localparam IDLE  = 2'b00;
@@ -36,7 +36,7 @@ always @(posedge clk) begin
         
         case(state)
             IDLE: begin  
-                if(start==1'b0) begin
+                if(start==1'b1) begin
                   state <= START;
                   parity <= 0;
                   tx_busy <= 1'b1;
@@ -53,7 +53,7 @@ always @(posedge clk) begin
              end
              DATA: begin
                 tx <= shift_reg[0];
-                if(tx)  parity = ~parity;
+                if(tx)  parity <= ~parity;
                  
                 
                 if(tick)begin 
