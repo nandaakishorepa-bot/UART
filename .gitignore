@@ -23,3 +23,5 @@
 *.bin
 *.mcs
 *.ltx
+*.jobs
+*.xml
